@@ -51,8 +51,8 @@ function ServiceLine({ number, title, technologies, index, isOpen, onToggle, isT
         <div className="relative z-10">
           <div className="flex items-center gap-6 sm:gap-10 mb-8 sm:mb-12">
             <motion.span
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-zinc-700 transition-colors"
-              animate={{ color: (isTouchDevice && isOpen) ? '#00ff41' : undefined }}
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-zinc-700 transition-colors"
+              animate={{ color: (isTouchDevice && isOpen) ? '#FF3B30' : undefined }}
               transition={{ duration: 0.4, ease: easeOut as any }}
             >
               {number}
@@ -63,20 +63,20 @@ function ServiceLine({ number, title, technologies, index, isOpen, onToggle, isT
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.15 + 0.1, duration: 0.8, ease: easeOut as any }}
-              animate={{ backgroundColor: (isTouchDevice && isOpen) ? '#00ff41' : undefined }}
+              animate={{ backgroundColor: (isTouchDevice && isOpen) ? '#FF3B30' : undefined }}
             />
           </div>
 
-          <div className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-6 sm:mb-8 relative">
+          <div className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black mb-6 sm:mb-8 relative">
             <span
-              className={`transition-colors ${isTouchDevice && isOpen ? 'text-[#00ff41]' : 'text-zinc-400'}`}
+              className={`transition-colors ${isTouchDevice && isOpen ? 'text-[#FF3B30]' : 'text-zinc-400'}`}
             >
               {title}
             </span>
             {isTouchDevice && (
               <motion.button
                 onClick={onToggle}
-                className="absolute right-0 top-1/2 -translate-y-1/2 p-3 text-zinc-500 hover:text-[#00ff41] transition-colors bg-black/30 rounded-full"
+                className="absolute right-0 top-1/2 -translate-y-1/2 p-3 text-zinc-500 hover:text-[#FF3B30] transition-colors bg-black/30 rounded-full"
                 aria-expanded={isOpen}
                 aria-controls={`tech-list-${index}`}
                 style={{ minHeight: '48px', minWidth: '48px' }}

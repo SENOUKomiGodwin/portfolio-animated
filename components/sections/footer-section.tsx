@@ -35,13 +35,13 @@ export function FooterSection() {
       <div className="max-w-7xl mx-auto w-full">
         <div className="mb-12 sm:mb-16 relative overflow-hidden">
           <motion.h1
-            className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] font-bold tracking-tight text-zinc-800"
+            className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] font-black tracking-tight text-zinc-800 uppercase"
           >
             {brandMain}
-            <span className="text-[#00ff41]">&lt;/&gt;</span>
+            <span className="text-[#FF3B30]">&lt;/&gt;</span>
           </motion.h1>
           <motion.div
-            className="absolute top-0 left-0 h-full bg-[#00ff41]/10 pointer-events-none"
+            className="absolute top-0 left-0 h-full bg-[#FF3B30]/10 pointer-events-none"
             style={{ scaleX: fillProgress, transformOrigin: 'left' }}
           />
         </div>
@@ -68,7 +68,7 @@ export function FooterSection() {
               {mailtoLink && (
                 <a
                   href={mailtoLink}
-                  className="text-zinc-500 hover:text-[#00ff41] transition-colors text-sm sm:text-base"
+                  className="text-zinc-500 hover:text-[#FF3B30] transition-colors text-sm sm:text-base"
                 >
                   Email
                 </a>
@@ -78,7 +78,7 @@ export function FooterSection() {
                   href={whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-zinc-500 hover:text-[#00ff41] transition-colors text-sm sm:text-base"
+                  className="text-zinc-500 hover:text-[#FF3B30] transition-colors text-sm sm:text-base"
                 >
                   WhatsApp
                 </a>
@@ -88,7 +88,7 @@ export function FooterSection() {
                   href={linkedinLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-zinc-500 hover:text-[#00ff41] transition-colors text-sm sm:text-base"
+                  className="text-zinc-500 hover:text-[#FF3B30] transition-colors text-sm sm:text-base"
                 >
                   LinkedIn
                 </a>
@@ -98,7 +98,7 @@ export function FooterSection() {
 
           <motion.button
             onClick={scrollToTop}
-            className="flex items-center gap-2 text-zinc-400 hover:text-[#00ff41] transition-colors text-sm sm:text-base"
+            className="flex items-center gap-2 text-zinc-400 hover:text-[#FF3B30] transition-colors text-sm sm:text-base"
             whileHover={{ y: -3 }}
             whileTap={{ y: 0 }}
             transition={{ duration: 0.3, ease: easeOut as any }}

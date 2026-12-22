@@ -38,7 +38,7 @@ export function ContactSection() {
   const mailtoLink = getMailtoLink();
   const linkedinLink = getLinkedInLink();
 
-  const lines = ['Travaillons', 'ensemble.'];
+  const lines = ["LET'S WORK", 'TOGETHER'];
 
   return (
     <section id="contact" className="min-h-[100dvh] flex items-center justify-center px-4 py-24">
@@ -48,7 +48,7 @@ export function ContactSection() {
             {lines.map((line, index) => (
               <motion.h1
                 key={index}
-                className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight"
+                className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight uppercase"
                 initial={{ opacity: 0, y: 60 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -73,7 +73,7 @@ export function ContactSection() {
                   <EditorFrame label="EMAIL">
                     <a
                       href={mailtoLink}
-                      className="inline-flex items-center gap-3 px-6 py-3 bg-[#00ff41] text-zinc-950 rounded-full font-medium hover:bg-[#00cc33] transition-colors text-sm sm:text-base"
+                      className="inline-flex items-center gap-3 px-6 py-3 bg-[#FF3B30] text-zinc-950 rounded-full font-medium hover:bg-[#CC2F26] transition-colors text-sm sm:text-base"
                     >
                       <Envelope size={20} weight="light" />
                       {siteData.email}
@@ -91,12 +91,12 @@ export function ContactSection() {
                       <motion.span
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="text-[#00ff41]"
+                        className="text-[#FF3B30]"
                       >
                         <Copy size={18} weight="bold" />
                       </motion.span>
                     ) : (
-                      <Copy size={18} weight="bold" className="text-[#00ff41]" />
+                      <Copy size={18} weight="bold" className="text-[#FF3B30]" />
                     )
                   ) : (
                     <Copy size={18} weight="light" />

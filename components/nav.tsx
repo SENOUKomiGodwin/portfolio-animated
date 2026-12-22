@@ -91,7 +91,7 @@ export function Nav() {
             <motion.span
               animate={{ letterSpacing: isHoveringLogo ? '0.15em' : '0em' }}
               transition={{ duration: 0.4, ease: easeOut as any }}
-              className="text-[#00ff41]"
+              className="text-[#FF3B30]"
             >
               &lt;/&gt;
             </motion.span>
@@ -105,7 +105,7 @@ export function Nav() {
                 href={link.href}
                 className={`text-xs font-medium transition-colors ${
                   isHomePage && link.href === `#${activeSection}`
-                    ? 'text-[#00ff41]'
+                    ? 'text-[#FF3B30]'
                     : 'text-zinc-400 hover:text-zinc-100'
                 }`}
               >
@@ -161,7 +161,7 @@ export function Nav() {
                     onClick={() => setIsOpen(false)}
                     className={`text-5xl md:text-7xl font-bold transition-colors ${
                       isHomePage && link.href === `#${activeSection}`
-                        ? 'text-[#00ff41]'
+                        ? 'text-[#FF3B30]'
                         : 'text-zinc-100 hover:text-zinc-400'
                     }`}
                   >

@@ -45,7 +45,7 @@ export function StackSection() {
         viewport={{ once: true }}
         transition={{ duration: 0.8, ease: easeOut as any }}
       >
-        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight">
+        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight uppercase">
           {letters.map((letter, index) => (
             <motion.span
               key={index}

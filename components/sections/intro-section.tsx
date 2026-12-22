@@ -34,7 +34,7 @@ export function IntroSection() {
         <div className="space-y-16 md:space-y-24">
           {/* Kinetic Typography - Staggered word reveal with premium motion */}
           <motion.div
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-tight tracking-tight"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black leading-tight tracking-tight uppercase"
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"

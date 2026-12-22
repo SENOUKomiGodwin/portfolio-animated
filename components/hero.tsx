@@ -89,7 +89,7 @@ export function Hero() {
             <div
               className="w-[700px] h-[700px] rounded-full"
               style={{
-                background: 'radial-gradient(circle, rgba(0, 255, 65, 0.12) 0%, transparent 60%)',
+                background: 'radial-gradient(circle, rgba(255, 59, 48, 0.15) 0%, transparent 60%)',
               }}
             />
           </motion.div>
@@ -115,7 +115,7 @@ export function Hero() {
             <div
               className="w-[400px] h-[400px] rounded-full"
               style={{
-                background: 'radial-gradient(circle, rgba(0, 255, 65, 0.06) 0%, transparent 50%)',
+                background: 'radial-gradient(circle, rgba(255, 59, 48, 0.08) 0%, transparent 50%)',
               }}
             />
           </motion.div>
@@ -125,7 +125,7 @@ export function Hero() {
       <div className="max-w-7xl mx-auto w-full relative z-10 px-2">
         {/* Cinematic Text Reveal - Staggered letter entry with mask effect */}
         <motion.h1
-          className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl xl:text-[11rem] font-bold tracking-tighter mb-12 text-zinc-100 break-words leading-[0.9]"
+          className="text-6xl sm:text-7xl md:text-9xl lg:text-[10rem] xl:text-[14rem] font-black tracking-tighter mb-12 text-zinc-100 break-words leading-[0.85] uppercase"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.3, ease: easeOut as any }}
@@ -154,7 +154,7 @@ export function Hero() {
                     repeatDelay: 1,
                     ease: easeInOut as any 
                   }}
-                  className="text-[#00ff41] inline-block"
+                  className="text-[#FF3B30] inline-block"
                 >
                   {letter}
                 </motion.span>
