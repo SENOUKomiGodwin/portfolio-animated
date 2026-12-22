@@ -77,7 +77,7 @@ export const siteData: SiteData = {
       type: "Contribution à un projet d'équipe (fork)",
       demo: null,
       code: "https://github.com/SENOUKomiGodwin/bid--app",
-      note: "Ne jamais présenter ce projet comme entièrement le mien. Mon rôle précis est [À REMPLIR].",
+      note: "Scrum master.",
     },
   ],
   bio: "Développeur fullstack basé à Lomé, Togo. Je développe des applications web et desktop. Mes projets incluent des sites vitrines en HTML/CSS/JavaScript, des applications desktop en Python/PySide6, et des contributions à des projets d'équipe.",
