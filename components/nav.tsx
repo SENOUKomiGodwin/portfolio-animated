@@ -65,63 +65,53 @@ export function Nav() {
   const brandMain = brand.split('<')[0];
 
   // Custom cubic-bezier for premium feel (array format for Framer Motion)
-  const easeOut = [0.23, 1, 0.32, 1] as const;
-  const easeInOut = [0.77, 0, 0.175, 1] as const;
+  const easeOut = [0.16, 1, 0.3, 1] as const;
+  const easeInOut = [0.65, 0, 0.35, 1] as const;
 
   return (
     <>
-      {/* Floating Glass Pill Navbar - Detached from top */}
-      <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
-        <motion.div
-          className="relative bg-black/40 backdrop-blur-3xl border border-white/10 rounded-full px-6 py-3 flex items-center gap-6 shadow-[0_8px_32px_rgba(0,0,0,0.3)]"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: easeOut as any }}
+      {/* Minimal Navbar - Clean top bar */}
+      <nav className="fixed top-0 left-0 right-0 z-50 px-6 sm:px-8 py-6 flex justify-between items-center bg-zinc-950/80 backdrop-blur-xl border-b border-zinc-800">
+        <Link
+          href="/"
+          className="text-base font-medium flex items-center gap-2 text-zinc-100 hover:text-white transition-colors"
+          onMouseEnter={() => setIsHoveringLogo(true)}
+          onMouseLeave={() => setIsHoveringLogo(false)}
         >
-          {/* Inner highlight */}
-          <div className="absolute inset-0 rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] pointer-events-none" />
-          
-          <Link
-            href="/"
-            className="text-sm font-medium flex items-center gap-1.5 text-zinc-100 hover:text-white transition-colors"
-            onMouseEnter={() => setIsHoveringLogo(true)}
-            onMouseLeave={() => setIsHoveringLogo(false)}
+          <span>{brandMain}</span>
+          <motion.span
+            animate={{ letterSpacing: isHoveringLogo ? '0.1em' : '0em' }}
+            transition={{ duration: 0.3, ease: easeOut as any }}
+            className="text-zinc-500"
           >
-            <span>{brandMain}</span>
-            <motion.span
-              animate={{ letterSpacing: isHoveringLogo ? '0.15em' : '0em' }}
-              transition={{ duration: 0.4, ease: easeOut as any }}
-              className="text-[#FF3B30]"
+            &lt;/&gt;
+          </motion.span>
+        </Link>
+
+        {/* Desktop Links */}
+        <div className="hidden md:flex items-center gap-8">
+          {menuLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`text-sm font-medium transition-colors ${
+                isHomePage && link.href === `#${activeSection}`
+                  ? 'text-zinc-100'
+                  : 'text-zinc-500 hover:text-zinc-100'
+              }`}
             >
-              &lt;/&gt;
-            </motion.span>
-          </Link>
+              {link.label}
+            </Link>
+          ))}
+        </div>
 
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-6">
-            {menuLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-xs font-medium transition-colors ${
-                  isHomePage && link.href === `#${activeSection}`
-                    ? 'text-[#FF3B30]'
-                    : 'text-zinc-400 hover:text-zinc-100'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          {/* Hamburger Button - Magnetic & Morphing */}
-          <MagneticButton
-            onClick={() => setIsOpen(true)}
-            className="md:hidden w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
-          >
-            <List size={20} weight="light" />
-          </MagneticButton>
-        </motion.div>
+        {/* Hamburger Button */}
+        <MagneticButton
+          onClick={() => setIsOpen(true)}
+          className="md:hidden w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+        >
+          <List size={20} weight="light" />
+        </MagneticButton>
       </nav>
 
       {/* Fullscreen Menu Expansion - Staggered Mask Reveal */}
@@ -161,7 +151,7 @@ export function Nav() {
                     onClick={() => setIsOpen(false)}
                     className={`text-5xl md:text-7xl font-bold transition-colors ${
                       isHomePage && link.href === `#${activeSection}`
-                        ? 'text-[#FF3B30]'
+                        ? 'text-[#6366f1]'
                         : 'text-zinc-100 hover:text-zinc-400'
                     }`}
                   >

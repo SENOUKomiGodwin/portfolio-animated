@@ -27,8 +27,8 @@ export function FooterSection() {
   const linkedinLink = getLinkedInLink();
 
   // Premium easing curves (array format for Framer Motion)
-  const easeOut = [0.23, 1, 0.32, 1] as const;
-  const easeInOut = [0.77, 0, 0.175, 1] as const;
+  const easeOut = [0.16, 1, 0.3, 1] as const;
+  const easeInOut = [0.65, 0, 0.35, 1] as const;
 
   return (
     <footer ref={footerRef} className="py-16 sm:py-20 lg:py-24 px-4 border-t border-zinc-800">
@@ -38,10 +38,10 @@ export function FooterSection() {
             className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] font-black tracking-tight text-zinc-800 uppercase"
           >
             {brandMain}
-            <span className="text-[#FF3B30]">&lt;/&gt;</span>
+            <span className="text-[#6366f1]">&lt;/&gt;</span>
           </motion.h1>
           <motion.div
-            className="absolute top-0 left-0 h-full bg-[#FF3B30]/10 pointer-events-none"
+            className="absolute top-0 left-0 h-full bg-[#6366f1]/10 pointer-events-none"
             style={{ scaleX: fillProgress, transformOrigin: 'left' }}
           />
         </div>
@@ -68,7 +68,7 @@ export function FooterSection() {
               {mailtoLink && (
                 <a
                   href={mailtoLink}
-                  className="text-zinc-500 hover:text-[#FF3B30] transition-colors text-sm sm:text-base"
+                  className="text-zinc-500 hover:text-[#6366f1] transition-colors text-sm sm:text-base"
                 >
                   Email
                 </a>
@@ -78,7 +78,7 @@ export function FooterSection() {
                   href={whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-zinc-500 hover:text-[#FF3B30] transition-colors text-sm sm:text-base"
+                  className="text-zinc-500 hover:text-[#6366f1] transition-colors text-sm sm:text-base"
                 >
                   WhatsApp
                 </a>
@@ -88,7 +88,7 @@ export function FooterSection() {
                   href={linkedinLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-zinc-500 hover:text-[#FF3B30] transition-colors text-sm sm:text-base"
+                  className="text-zinc-500 hover:text-[#6366f1] transition-colors text-sm sm:text-base"
                 >
                   LinkedIn
                 </a>
@@ -98,7 +98,7 @@ export function FooterSection() {
 
           <motion.button
             onClick={scrollToTop}
-            className="flex items-center gap-2 text-zinc-400 hover:text-[#FF3B30] transition-colors text-sm sm:text-base"
+            className="flex items-center gap-2 text-zinc-400 hover:text-[#6366f1] transition-colors text-sm sm:text-base"
             whileHover={{ y: -3 }}
             whileTap={{ y: 0 }}
             transition={{ duration: 0.3, ease: easeOut as any }}

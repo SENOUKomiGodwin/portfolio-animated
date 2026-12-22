@@ -30,7 +30,7 @@ export function StackSection() {
   const letters = title.split('');
 
   // Premium easing curves (array format for Framer Motion)
-  const easeOut = [0.23, 1, 0.32, 1] as const;
+  const easeOut = [0.16, 1, 0.3, 1] as const;
 
   return (
     <section
@@ -45,7 +45,7 @@ export function StackSection() {
         viewport={{ once: true }}
         transition={{ duration: 0.8, ease: easeOut as any }}
       >
-        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight uppercase">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold tracking-tight">
           {letters.map((letter, index) => (
             <motion.span
               key={index}
@@ -68,7 +68,7 @@ export function StackSection() {
           {marquee1.map((tech, index) => (
             <span
               key={`${tech}-${index}`}
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold text-zinc-700 tracking-tight"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-medium text-zinc-600 tracking-tight"
             >
               {tech}
             </span>
@@ -84,7 +84,7 @@ export function StackSection() {
           {marquee2.map((tech, index) => (
             <span
               key={`${tech}-${index}`}
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold text-zinc-700 tracking-tight"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-medium text-zinc-600 tracking-tight"
             >
               {tech}
             </span>

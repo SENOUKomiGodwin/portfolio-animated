@@ -13,8 +13,8 @@ export function ContactSection() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   // Premium easing curves (array format for Framer Motion)
-  const easeOut = [0.23, 1, 0.32, 1] as const;
-  const easeInOut = [0.77, 0, 0.175, 1] as const;
+  const easeOut = [0.16, 1, 0.3, 1] as const;
+  const easeInOut = [0.65, 0, 0.35, 1] as const;
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -48,11 +48,11 @@ export function ContactSection() {
             {lines.map((line, index) => (
               <motion.h1
                 key={index}
-                className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight uppercase"
-                initial={{ opacity: 0, y: 60 }}
+                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-semibold tracking-tight"
+                initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: index * 0.15, ease: easeOut as any }}
+                transition={{ duration: 0.6, delay: index * 0.1, ease: easeOut as any }}
               >
                 {line}
               </motion.h1>
@@ -73,7 +73,7 @@ export function ContactSection() {
                   <EditorFrame label="EMAIL">
                     <a
                       href={mailtoLink}
-                      className="inline-flex items-center gap-3 px-6 py-3 bg-[#FF3B30] text-zinc-950 rounded-full font-medium hover:bg-[#CC2F26] transition-colors text-sm sm:text-base"
+                      className="inline-flex items-center gap-3 px-6 py-3 bg-[#6366f1] text-zinc-950 rounded-full font-medium hover:bg-[#4f52c1] transition-colors text-sm sm:text-base"
                     >
                       <Envelope size={20} weight="light" />
                       {siteData.email}
@@ -91,12 +91,12 @@ export function ContactSection() {
                       <motion.span
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="text-[#FF3B30]"
+                        className="text-[#6366f1]"
                       >
                         <Copy size={18} weight="bold" />
                       </motion.span>
                     ) : (
-                      <Copy size={18} weight="bold" className="text-[#FF3B30]" />
+                      <Copy size={18} weight="bold" className="text-[#6366f1]" />
                     )
                   ) : (
                     <Copy size={18} weight="light" />

@@ -17,8 +17,8 @@ export function Hero() {
   const requestRef = useRef<number | null>(null);
 
   // Premium easing curves (array format for Framer Motion)
-  const easeOut = [0.23, 1, 0.32, 1] as const;
-  const easeInOut = [0.77, 0, 0.175, 1] as const;
+  const easeOut = [0.16, 1, 0.3, 1] as const;
+  const easeInOut = [0.65, 0, 0.35, 1] as const;
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -89,7 +89,7 @@ export function Hero() {
             <div
               className="w-[700px] h-[700px] rounded-full"
               style={{
-                background: 'radial-gradient(circle, rgba(255, 59, 48, 0.15) 0%, transparent 60%)',
+                background: 'radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 60%)',
               }}
             />
           </motion.div>
@@ -115,7 +115,7 @@ export function Hero() {
             <div
               className="w-[400px] h-[400px] rounded-full"
               style={{
-                background: 'radial-gradient(circle, rgba(255, 59, 48, 0.08) 0%, transparent 50%)',
+                background: 'radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, transparent 50%)',
               }}
             />
           </motion.div>
@@ -125,7 +125,7 @@ export function Hero() {
       <div className="max-w-7xl mx-auto w-full relative z-10 px-2">
         {/* Cinematic Text Reveal - Staggered letter entry with mask effect */}
         <motion.h1
-          className="text-6xl sm:text-7xl md:text-9xl lg:text-[10rem] xl:text-[14rem] font-black tracking-tighter mb-12 text-zinc-100 break-words leading-[0.85] uppercase"
+          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight mb-8 text-zinc-100 break-words leading-[1.1]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.3, ease: easeOut as any }}
@@ -145,8 +145,7 @@ export function Hero() {
               {letter === '<' || letter === '>' ? (
                 <motion.span
                   animate={{ 
-                    opacity: [1, 0.6, 1],
-                    filter: ['brightness(1)', 'brightness(1.3)', 'brightness(1)']
+                    opacity: [1, 0.7, 1],
                   }}
                   transition={{ 
                     duration: 2, 
@@ -154,7 +153,7 @@ export function Hero() {
                     repeatDelay: 1,
                     ease: easeInOut as any 
                   }}
-                  className="text-[#FF3B30] inline-block"
+                  className="text-zinc-500 inline-block"
                 >
                   {letter}
                 </motion.span>

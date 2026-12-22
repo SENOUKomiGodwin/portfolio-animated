@@ -11,7 +11,7 @@ export const siteConfig = {
   url: 'https://your-domain.com',
   locale: 'fr-FR',
 
-  accentColor: '#FF3B30', // Vert terminal
+  accentColor: '#6366f1', // Vert terminal
   accentColorDark: '#00cc33',
 
   skills: siteData.skills,

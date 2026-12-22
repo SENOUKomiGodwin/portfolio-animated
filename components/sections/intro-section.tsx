@@ -10,8 +10,8 @@ export function IntroSection() {
   const words = bio.split(' ');
 
   // Premium easing curves (array format for Framer Motion)
-  const easeOut = [0.23, 1, 0.32, 1] as const;
-  const easeInOut = [0.77, 0, 0.175, 1] as const;
+  const easeOut = [0.16, 1, 0.3, 1] as const;
+  const easeInOut = [0.65, 0, 0.35, 1] as const;
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -34,7 +34,7 @@ export function IntroSection() {
         <div className="space-y-16 md:space-y-24">
           {/* Kinetic Typography - Staggered word reveal with premium motion */}
           <motion.div
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black leading-tight tracking-tight uppercase"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold leading-tight tracking-tight"
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"

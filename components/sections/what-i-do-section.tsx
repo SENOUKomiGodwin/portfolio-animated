@@ -31,8 +31,8 @@ function ServiceLine({ number, title, technologies, index, isOpen, onToggle, isT
   const cardY = useTransform(mouseY, [0, 400], [-10, 10]);
 
   // Premium easing curves (array format for Framer Motion)
-  const easeOut = [0.23, 1, 0.32, 1] as const;
-  const easeInOut = [0.77, 0, 0.175, 1] as const;
+  const easeOut = [0.16, 1, 0.3, 1] as const;
+  const easeInOut = [0.65, 0, 0.35, 1] as const;
 
   const content = (
     <>
@@ -52,7 +52,7 @@ function ServiceLine({ number, title, technologies, index, isOpen, onToggle, isT
           <div className="flex items-center gap-6 sm:gap-10 mb-8 sm:mb-12">
             <motion.span
               className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-zinc-700 transition-colors"
-              animate={{ color: (isTouchDevice && isOpen) ? '#FF3B30' : undefined }}
+              animate={{ color: (isTouchDevice && isOpen) ? '#6366f1' : undefined }}
               transition={{ duration: 0.4, ease: easeOut as any }}
             >
               {number}
@@ -63,20 +63,20 @@ function ServiceLine({ number, title, technologies, index, isOpen, onToggle, isT
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.15 + 0.1, duration: 0.8, ease: easeOut as any }}
-              animate={{ backgroundColor: (isTouchDevice && isOpen) ? '#FF3B30' : undefined }}
+              animate={{ backgroundColor: (isTouchDevice && isOpen) ? '#6366f1' : undefined }}
             />
           </div>
 
           <div className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black mb-6 sm:mb-8 relative">
             <span
-              className={`transition-colors ${isTouchDevice && isOpen ? 'text-[#FF3B30]' : 'text-zinc-400'}`}
+              className={`transition-colors ${isTouchDevice && isOpen ? 'text-[#6366f1]' : 'text-zinc-400'}`}
             >
               {title}
             </span>
             {isTouchDevice && (
               <motion.button
                 onClick={onToggle}
-                className="absolute right-0 top-1/2 -translate-y-1/2 p-3 text-zinc-500 hover:text-[#FF3B30] transition-colors bg-black/30 rounded-full"
+                className="absolute right-0 top-1/2 -translate-y-1/2 p-3 text-zinc-500 hover:text-[#6366f1] transition-colors bg-black/30 rounded-full"
                 aria-expanded={isOpen}
                 aria-controls={`tech-list-${index}`}
                 style={{ minHeight: '48px', minWidth: '48px' }}
