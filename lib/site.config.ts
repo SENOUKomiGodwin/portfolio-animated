@@ -11,14 +11,16 @@ export const siteConfig = {
   url: 'https://your-domain.com',
   locale: 'fr-FR',
 
-  accentColor: '#00ff41', // Vert terminal
-  accentColorDark: '#00cc33',
+  accentColor: '#ff4d5e', // Rouge corail
+  accentColorDark: '#e63b4c',
 
   skills: siteData.skills,
 
   projects: siteData.projects.map((project) => ({
     id: project.slug,
-    title: project.slug.charAt(0).toUpperCase() + project.slug.slice(1),
+    title: project.title,
+    image: project.image,
+    category: project.category,
     description: project.description,
     features: project.features,
     stack: project.stack,

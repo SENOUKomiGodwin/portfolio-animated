@@ -57,7 +57,7 @@ export function AnimatedHighlight({ children, mode = 'draw' }: AnimatedHighlight
     >
       {children}
       <motion.span
-        className="absolute bottom-0 left-0 h-full w-full bg-[#00ff41]/20 pointer-events-none"
+        className="absolute bottom-0 left-0 h-full w-full bg-[#ff4d5e]/20 pointer-events-none"
         initial={{ scaleX: 0, originX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}

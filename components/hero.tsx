@@ -109,7 +109,7 @@ export function Hero() {
                 <motion.span
                   animate={{ opacity: [1, 0, 1] }}
                   transition={{ duration: 1, repeat: Infinity, repeatDelay: 0.5 }}
-                  className="text-[#00ff41]"
+                  className="text-[#ff4d5e]"
                 >
                   {letter}
                 </motion.span>

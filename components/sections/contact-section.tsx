@@ -82,7 +82,7 @@ export function ContactSection() {
                   <EditorFrame label="EMAIL">
                     <a
                       href={mailtoLink}
-                      className="inline-flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-[#00ff41] text-zinc-950 rounded-lg font-medium hover:bg-[#00cc33] transition-colors text-sm sm:text-base"
+                      className="inline-flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-[#ff4d5e] text-zinc-950 rounded-lg font-medium hover:bg-[#e63b4c] transition-colors text-sm sm:text-base"
                     >
                       <EmailIcon />
                       {siteData.email}
@@ -100,12 +100,12 @@ export function ContactSection() {
                       <motion.span
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="text-[#00ff41]"
+                        className="text-[#ff4d5e]"
                       >
                         ✓
                       </motion.span>
                     ) : (
-                      <span className="text-[#00ff41]">✓</span>
+                      <span className="text-[#ff4d5e]">✓</span>
                     )
                   ) : (
                     <CopyIcon />

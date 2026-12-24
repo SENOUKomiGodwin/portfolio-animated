@@ -52,19 +52,19 @@ function ProjectCard({ project, index }: ProjectCardProps) {
   return (
     <div className="w-[85vw] sm:w-[75vw] md:w-[70vw] lg:w-[65vw] flex-shrink-0">
       <motion.div
-        className="relative bg-zinc-900 border border-zinc-800 hover:border-[#00ff41] transition-colors p-6 sm:p-8 md:p-10 lg:p-12 cursor-pointer group"
+        className="relative bg-zinc-900 border border-zinc-800 hover:border-[#ff4d5e] transition-colors p-6 sm:p-8 md:p-10 lg:p-12 cursor-pointer group"
         onMouseMove={handleMouseMove}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
         <Link href={`/projets/${project.slug}`} className="absolute inset-0 z-10" />
 
-        <div className="absolute top-4 right-4 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-zinc-800 group-hover:text-[#00ff41] transition-colors">
+        <div className="absolute top-4 right-4 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-zinc-800 group-hover:text-[#ff4d5e] transition-colors">
           0{index + 1}
         </div>
 
         {project.type?.includes('Contribution') && (
-          <div className="absolute top-4 left-4 px-3 py-1 bg-[#00ff41] text-zinc-950 text-xs sm:text-sm font-bold rounded-full">
+          <div className="absolute top-4 left-4 px-3 py-1 bg-[#ff4d5e] text-zinc-950 text-xs sm:text-sm font-bold rounded-full">
             Contribution
           </div>
         )}
@@ -98,7 +98,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="text-base sm:text-lg px-3 py-1 sm:px-4 sm:py-2 bg-zinc-800 rounded-full border border-zinc-700 group-hover:border-[#00ff41] group-hover:text-[#00ff41] transition-colors"
+              className="text-base sm:text-lg px-3 py-1 sm:px-4 sm:py-2 bg-zinc-800 rounded-full border border-zinc-700 group-hover:border-[#ff4d5e] group-hover:text-[#ff4d5e] transition-colors"
             >
               {tech}
             </span>
@@ -120,7 +120,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
             href={project.code}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 bg-[#00ff41] text-zinc-950 rounded-lg font-medium hover:bg-[#00cc33] transition-colors text-base sm:text-lg"
+            className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 bg-[#ff4d5e] text-zinc-950 rounded-lg font-medium hover:bg-[#e63b4c] transition-colors text-base sm:text-lg"
           >
             Voir le code
           </a>

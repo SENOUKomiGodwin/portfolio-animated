@@ -7,9 +7,6 @@ import { DividerLine } from "@/components/divider-line";
 import { LenisProvider } from "@/components/providers";
 import { PageTransition } from "@/components/page-transition";
 import { EditorFrame } from "@/components/editor-frame";
-import { BrowserMockup } from "@/components/mockups/browser-mockup";
-import { DesktopMockup } from "@/components/mockups/desktop-mockup";
-import { PhoneMockup } from "@/components/mockups/phone-mockup";
 import { siteConfig } from "@/lib/site.config";
 import { siteData } from "@/content/site-data";
 import Link from 'next/link';
@@ -47,9 +44,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
 
             <ScrollReveal delay={0.1}>
               <div className="aspect-video bg-zinc-900 rounded-lg mb-8 sm:mb-12 overflow-hidden border border-zinc-800">
-                {project.id === 'agritogo' && <BrowserMockup />}
-                {project.id === 'edupaie' && <DesktopMockup />}
-                {project.id === 'bidapp' && <PhoneMockup />}
+                <img src={project.image} alt={`Capture de ${project.title}`} className="w-full h-full object-cover object-left-top" />
               </div>
             </ScrollReveal>
 
@@ -110,7 +105,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                     href={project.code}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 bg-[#00ff41] text-zinc-950 rounded-lg font-medium hover:bg-[#00cc33] transition-colors text-sm sm:text-base"
+                    className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 bg-[#ff4d5e] text-zinc-950 rounded-lg font-medium hover:bg-[#e63b4c] transition-colors text-sm sm:text-base"
                   >
                     Voir le code
                   </a>

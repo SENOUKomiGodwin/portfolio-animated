@@ -3,8 +3,11 @@
 @theme {
   --font-sans: "Geist", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
-  --color-accent: #00ff41;
-  --color-accent-dark: #00cc33;
+  --color-accent: #ff4d5e;
+  --color-accent-dark: #e63b4c;
+  --color-zinc-950: #0b0d17;
+  --color-zinc-900: #141828;
+  --color-zinc-800: #262a3d;
 }
 
 html {

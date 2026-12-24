@@ -25,10 +25,8 @@ export function Nav() {
   ];
 
   const landingLinks = [
-    { label: 'Intro', href: '#intro' },
-    { label: 'Ce que je fais', href: '#faire' },
     { label: 'Projets', href: '#projets' },
-    { label: 'Stack', href: '#stack' },
+    { label: 'Ce que je fais', href: '#faire' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -37,7 +35,7 @@ export function Nav() {
   useEffect(() => {
     if (!isHomePage) return;
 
-    const sections = ['intro', 'faire', 'projets', 'stack', 'contact'];
+    const sections = ['projets', 'faire', 'contact'];
 
     const handleScroll = () => {
       const scrollPosition = window.scrollY + window.innerHeight / 2;
@@ -67,10 +65,10 @@ export function Nav() {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 py-6 flex justify-between items-center">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-zinc-950/90 backdrop-blur px-4 sm:px-6 lg:px-8 py-6 flex justify-between items-center">
         <Link
           href="/"
-          className="text-xl font-bold flex items-center gap-1"
+          className="text-2xl uppercase flex items-center [font-family:Anton]"
           onMouseEnter={() => setIsHoveringLogo(true)}
           onMouseLeave={() => setIsHoveringLogo(false)}
         >
@@ -78,7 +76,7 @@ export function Nav() {
           <motion.span
             animate={{ letterSpacing: isHoveringLogo ? '0.2em' : '0em' }}
             transition={{ duration: 0.3 }}
-            className="text-[#00ff41]"
+            className="text-[#ff4d5e]"
           >
             &lt;/&gt;
           </motion.span>
@@ -97,7 +95,7 @@ export function Nav() {
               href={link.href}
               className={`text-sm font-medium transition-colors ${
                 isHomePage && link.href === `#${activeSection}`
-                  ? 'text-[#00ff41]'
+                  ? 'text-[#ff4d5e]'
                   : 'text-zinc-400 hover:text-zinc-100'
               }`}
             >
@@ -145,7 +143,7 @@ export function Nav() {
                     onClick={() => setIsOpen(false)}
                     className={`text-6xl md:text-8xl font-bold transition-colors ${
                       isHomePage && link.href === `#${activeSection}`
-                        ? 'text-[#00ff41]'
+                        ? 'text-[#ff4d5e]'
                         : 'hover:text-zinc-400'
                     }`}
                   >

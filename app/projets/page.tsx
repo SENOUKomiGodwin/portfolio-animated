@@ -5,33 +5,17 @@ import { DividerLine } from "@/components/divider-line";
 import { LenisProvider } from "@/components/providers";
 import { PageTransition } from "@/components/page-transition";
 import { ProjectHoverPreview } from "@/components/project-hover-preview";
-import { BrowserMockup } from "@/components/mockups/browser-mockup";
-import { DesktopMockup } from "@/components/mockups/desktop-mockup";
-import { PhoneMockup } from "@/components/mockups/phone-mockup";
 import { siteConfig } from "@/lib/site.config";
 import Link from 'next/link';
 
 function ProjectCard({ project, index }: { project: typeof siteConfig.projects[0]; index: number }) {
-  const getMockup = () => {
-    switch (project.id) {
-      case 'agritogo':
-        return <BrowserMockup />;
-      case 'edupaie':
-        return <DesktopMockup />;
-      case 'bid-app':
-        return <PhoneMockup />;
-      default:
-        return null;
-    }
-  };
-
   return (
     <ScrollReveal key={project.id} delay={index * 0.1}>
       <ProjectHoverPreview projectId={project.id} title={project.title}>
-        <div className="p-4 sm:p-6 md:p-8 border border-zinc-800 hover:border-[#00ff41] transition-colors min-h-[350px] sm:min-h-[400px] flex flex-col group">
+        <div className="p-4 sm:p-6 md:p-8 border border-zinc-800 hover:border-[#ff4d5e] transition-colors min-h-[350px] sm:min-h-[400px] flex flex-col group">
           <Link href={`/projets/${project.id}`} className="block flex-1">
             <div className="aspect-video bg-zinc-900 rounded-lg mb-4 md:mb-6 overflow-hidden border border-zinc-800">
-              {getMockup()}
+              <img src={project.image} alt={`Capture de ${project.title}`} className="w-full h-full object-cover object-left-top" />
             </div>
             <h2 className="text-xl sm:text-2xl md:text-[2.5rem] font-bold mb-2 md:mb-4">{project.title}</h2>
             <p className="text-zinc-300 mb-3 md:mb-4 text-sm sm:text-base leading-relaxed line-clamp-3">{project.description}</p>
@@ -49,7 +33,7 @@ function ProjectCard({ project, index }: { project: typeof siteConfig.projects[0
           <div className="mt-auto pt-3 md:pt-4 border-t border-zinc-800">
             <p className="text-xs sm:text-sm text-zinc-400 mb-1 md:mb-2">{project.type}</p>
             <div className="flex gap-2 md:gap-4 flex-wrap">
-              <Link href={`/projets/${project.id}`} className="text-xs sm:text-sm text-[#00ff41] hover:underline">
+              <Link href={`/projets/${project.id}`} className="text-xs sm:text-sm text-[#ff4d5e] hover:underline">
                 Voir les détails →
               </Link>
               {project.demo && (
@@ -57,7 +41,7 @@ function ProjectCard({ project, index }: { project: typeof siteConfig.projects[0
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs sm:text-sm text-[#00ff41] hover:underline"
+                  className="text-xs sm:text-sm text-[#ff4d5e] hover:underline"
                 >
                   Voir la démo →
                 </a>

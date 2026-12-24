@@ -33,10 +33,10 @@ export function FooterSection() {
             className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[10rem] font-bold tracking-tight text-zinc-800"
           >
             {brandMain}
-            <span className="text-[#00ff41]">&lt;/&gt;</span>
+            <span className="text-[#ff4d5e]">&lt;/&gt;</span>
           </motion.h1>
           <motion.div
-            className="absolute top-0 left-0 h-full bg-[#00ff41]/20 pointer-events-none"
+            className="absolute top-0 left-0 h-full bg-[#ff4d5e]/20 pointer-events-none"
             style={{ scaleX: fillProgress, transformOrigin: 'left' }}
           />
         </div>
@@ -51,7 +51,7 @@ export function FooterSection() {
               {mailtoLink && (
                 <a
                   href={mailtoLink}
-                  className="text-zinc-500 hover:text-[#00ff41] transition-colors text-sm sm:text-base"
+                  className="text-zinc-500 hover:text-[#ff4d5e] transition-colors text-sm sm:text-base"
                 >
                   Email
                 </a>
@@ -61,7 +61,7 @@ export function FooterSection() {
                   href={whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-zinc-500 hover:text-[#00ff41] transition-colors text-sm sm:text-base"
+                  className="text-zinc-500 hover:text-[#ff4d5e] transition-colors text-sm sm:text-base"
                 >
                   WhatsApp
                 </a>
@@ -71,7 +71,7 @@ export function FooterSection() {
                   href={linkedinLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-zinc-500 hover:text-[#00ff41] transition-colors text-sm sm:text-base"
+                  className="text-zinc-500 hover:text-[#ff4d5e] transition-colors text-sm sm:text-base"
                 >
                   LinkedIn
                 </a>
@@ -81,7 +81,7 @@ export function FooterSection() {
 
           <motion.button
             onClick={scrollToTop}
-            className="flex items-center gap-2 text-zinc-400 hover:text-[#00ff41] transition-colors text-sm sm:text-base"
+            className="flex items-center gap-2 text-zinc-400 hover:text-[#ff4d5e] transition-colors text-sm sm:text-base"
             whileHover={{ y: -2 }}
             whileTap={{ y: 0 }}
           >

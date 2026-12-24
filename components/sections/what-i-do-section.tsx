@@ -22,12 +22,12 @@ function ServiceLine({ number, title, technologies, index }: ServiceLineProps) {
     >
       <div className="flex items-center gap-4 sm:gap-8 mb-8 sm:mb-12">
         <motion.span
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-zinc-800 group-hover:text-[#00ff41] transition-colors"
+          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-zinc-800 group-hover:text-[#ff4d5e] transition-colors"
         >
           {number}
         </motion.span>
         <motion.div
-          className="flex-1 h-px bg-zinc-800 group-hover:bg-[#00ff41] transition-colors"
+          className="flex-1 h-px bg-zinc-800 group-hover:bg-[#ff4d5e] transition-colors"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
@@ -36,7 +36,7 @@ function ServiceLine({ number, title, technologies, index }: ServiceLineProps) {
       </div>
 
       <div className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 sm:mb-6 pl-20 sm:pl-32">
-        <span className="text-zinc-400 group-hover:text-[#00ff41] transition-colors">
+        <span className="text-zinc-400 group-hover:text-[#ff4d5e] transition-colors">
           {title}
         </span>
       </div>
@@ -45,7 +45,7 @@ function ServiceLine({ number, title, technologies, index }: ServiceLineProps) {
         {technologies.map((tech) => (
           <span
             key={tech}
-            className="text-sm sm:text-base px-3 py-1 sm:px-4 sm:py-2 bg-zinc-800 rounded-full border border-zinc-700 group-hover:border-[#00ff41] group-hover:text-[#00ff41] transition-colors"
+            className="text-sm sm:text-base px-3 py-1 sm:px-4 sm:py-2 bg-zinc-800 rounded-full border border-zinc-700 group-hover:border-[#ff4d5e] group-hover:text-[#ff4d5e] transition-colors"
           >
             {tech}
           </span>

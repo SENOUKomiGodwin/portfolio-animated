@@ -1,5 +1,8 @@
 export interface Project {
   slug: string;
+  title: string;
+  image: string;
+  category: "web" | "desktop";
   description: string;
   features: string[];
   stack: string[];
@@ -46,14 +49,17 @@ export const siteData: SiteData = {
   whatsapp: "22897836468",
   whatsappMessage: "Bonjour Godwin, je vous contacte depuis votre portfolio.",
   skills: {
-    languages: ["Python", "JavaScript", "HTML", "CSS"],
-    frameworks: ["Laravel", "React", "Next.js", "NestJS", "Tailwind CSS", "Bootstrap"],
-    databases: ["MySQL", "PostgreSQL", "SQLite"],
-    tools: ["Git", "GitHub", "VS Code", "Figma"],
+    languages: ["Python", "JavaScript", "TypeScript", "HTML", "CSS"],
+    frameworks: ["Laravel", "React", "Next.js", "NestJS", "Tailwind CSS", "Bootstrap", "Flutter", "PySide6"],
+    databases: ["MySQL", "PostgreSQL", "SQLite", "Prisma"],
+    tools: ["Git", "GitHub", "VS Code", "Docker", "Figma"],
   },
   projects: [
     {
       slug: "agritogo",
+      title: "Agritogo",
+      image: "/projects/agritogo.jpg",
+      category: "web",
       description: "Site vitrine pour une initiative de promotion des produits agricoles togolais : présentation de l'organisation, catalogue de produits locaux (transformés, céréales, tubercules, condiments), actualités du secteur et formulaire de contact.",
       features: ["Mode sombre", "Formulaire de contact connecté à Formspree", "Site responsive"],
       stack: ["HTML5", "CSS3", "JavaScript", "Formspree"],
@@ -63,6 +69,9 @@ export const siteData: SiteData = {
     },
     {
       slug: "edupaie",
+      title: "EduPaie",
+      image: "/projects/edupaie.jpg",
+      category: "desktop",
       description: "Application desktop de gestion des paiements scolaires pour les petites écoles : enregistrement des élèves et de leurs paiements, calcul automatique du solde restant dû, génération de reçus numérotés. Devise : Franc CFA (FCFA).",
       features: ["Architecture en 3 couches séparées : données, services, interface", "Tests inclus", "Script de remplissage de la base", "Documentation utilisateur", "Installeur Windows"],
       stack: ["Python", "PySide6", "SQLite"],
@@ -71,13 +80,27 @@ export const siteData: SiteData = {
     },
     {
       slug: "bidapp",
+      title: "Bidè",
+      image: "/projects/bide.jpg",
+      category: "web",
       description: "Application web de services de proximité, avec des pages pressing, lavage auto, entretien, suivi de commande et une interface d'administration.",
       features: [],
       stack: ["HTML", "CSS", "JavaScript"],
       type: "Contribution à un projet d'équipe (fork)",
-      demo: null,
+      demo: "https://bide-new.vercel.app/",
       code: "https://github.com/SENOUKomiGodwin/bid--app",
-      note: "Ne jamais présenter ce projet comme entièrement le mien. Mon rôle précis est Scrum master.",
+      note: "Scrum master au sein de l’équipe.",
+    },
+    {
+      slug: "immobill",
+      title: "Immobill",
+      image: "/projects/immobill.jpg",
+      category: "web",
+      description: "Gestion locative pour propriétaires : biens, locataires, baux, loyers et quittances, dépenses, relances des impayés et bilans.",
+      features: ["Biens, locataires et baux", "Loyers et quittances", "Dépenses et bilans", "Relances des impayés"],
+      stack: ["React", "TypeScript", "NestJS", "Prisma", "PostgreSQL", "Docker"],
+      demo: null,
+      code: "https://github.com/SENOUKomiGodwin/immobill",
     },
   ],
   bio: "Développeur fullstack basé à Lomé, au Togo, je conçois et développe des applications web, mobile et desktop, de l’interface utilisateur jusqu’à la base de données. J’accorde une attention particulière à la qualité du code, à la clarté des interfaces et à la performance. Rigoureux et autonome, je m’attache à livrer des solutions fiables, maintenables et adaptées aux besoins réels des utilisateurs. Ouvert aux opportunités et aux collaborations, je suis disponible pour de nouveaux projets.",
