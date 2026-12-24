@@ -9,7 +9,6 @@ import { siteData } from '@/content/site-data';
 import { BrowserMockup } from '@/components/mockups/browser-mockup';
 import { DesktopMockup } from '@/components/mockups/desktop-mockup';
 import { PhoneMockup } from '@/components/mockups/phone-mockup';
-import { ArrowUpRight } from '@phosphor-icons/react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,99 +46,84 @@ function ProjectCard({ project, index }: ProjectCardProps) {
 
   const hasImage = ['agritogo', 'edupaie', 'bidapp'].includes(project.slug);
 
-  const imageX = useTransform(mouseX, [0, 600], [-15, 15]);
-  const imageY = useTransform(mouseY, [0, 600], [-15, 15]);
-
-  // Premium easing curves (array format for Framer Motion)
-  const easeOut = [0.16, 1, 0.3, 1] as const;
-  const easeInOut = [0.65, 0, 0.35, 1] as const;
+  const imageX = useTransform(mouseX, [0, 400], [-20, 20]);
+  const imageY = useTransform(mouseY, [0, 400], [-20, 20]);
 
   return (
     <div className="w-[85vw] sm:w-[75vw] md:w-[70vw] lg:w-[65vw] flex-shrink-0">
-      {/* Double-Bezel Project Card */}
       <motion.div
-        className="relative bg-black/50 backdrop-blur-2xl border border-white/10 p-8 sm:p-10 md:p-12 lg:p-14 rounded-[2rem] cursor-pointer group"
-        style={{ 
-          transform: isHovered ? 'scale(1.02)' : 'scale(1)',
-        }}
-        transition={{ duration: 0.4, ease: easeOut as any }}
+        className="relative bg-zinc-900 border border-zinc-800 hover:border-[#ff4d5e] transition-colors p-6 sm:p-8 md:p-10 lg:p-12 cursor-pointer group"
         onMouseMove={handleMouseMove}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        {/* Inner highlight */}
-        <div className="absolute inset-0 rounded-[2rem] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] pointer-events-none" />
-        
         <Link href={`/projets/${project.slug}`} className="absolute inset-0 z-10" />
 
-        <div className="relative z-20">
-          <div className="absolute top-6 right-6 text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-zinc-700 group-hover:text-[#6366f1] transition-colors">
-            0{index + 1}
+        <div className="absolute top-4 right-4 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-zinc-800 group-hover:text-[#ff4d5e] transition-colors">
+          0{index + 1}
+        </div>
+
+        {project.type?.includes('Contribution') && (
+          <div className="absolute top-4 left-4 px-3 py-1 bg-[#ff4d5e] text-zinc-950 text-xs sm:text-sm font-bold rounded-full">
+            Contribution
           </div>
+        )}
 
-          {project.type?.includes('Contribution') && (
-            <div className="absolute top-6 left-6 px-4 py-2 bg-[#6366f1]/20 border border-[#6366f1]/50 text-[#6366f1] text-xs sm:text-sm font-black rounded-full uppercase tracking-wider">
-              Contribution
-            </div>
-          )}
-
-          <div className="aspect-video bg-zinc-950 rounded-2xl mb-8 sm:mb-10 overflow-hidden border border-zinc-800">
-            <motion.div
-              style={{ x: imageX, y: imageY }}
-              transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-            >
-              {hasImage ? (
-                <img
-                  src={getImagePath()}
-                  alt={project.slug}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                getMockup()
-              )}
-            </motion.div>
-          </div>
-
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold mb-4 sm:mb-6 tracking-tight">
-            {project.slug.charAt(0).toUpperCase() + project.slug.slice(1)}
-          </h2>
-
-          <p className="text-lg sm:text-xl text-zinc-400 mb-6 sm:mb-8 leading-relaxed max-w-3xl">
-            {project.description}
-          </p>
-
-          <div className="flex flex-wrap gap-3 sm:gap-4 mb-8 sm:mb-10">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="text-base sm:text-lg px-4 py-2 bg-zinc-900 rounded-2xl border border-zinc-800 text-zinc-400 group-hover:border-[#6366f1]/50 group-hover:text-[#6366f1] transition-colors"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          <div className="flex gap-4 sm:gap-6 flex-wrap relative z-20">
-            {project.demo && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 border border-zinc-700 rounded-full font-medium hover:bg-zinc-800 transition-colors text-base sm:text-lg"
-              >
-                Voir la démo
-              </a>
+        <div className="aspect-video bg-zinc-950 rounded-lg mb-6 sm:mb-8 overflow-hidden border border-zinc-800">
+          <motion.div
+            style={{ x: imageX, y: imageY }}
+            transition={{ type: 'spring', stiffness: 150, damping: 20 }}
+          >
+            {hasImage ? (
+              <img
+                src={getImagePath()}
+                alt={project.slug}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              getMockup()
             )}
+          </motion.div>
+        </div>
+
+        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6">
+          {project.slug.charAt(0).toUpperCase() + project.slug.slice(1)}
+        </h2>
+
+        <p className="text-base sm:text-lg text-zinc-400 mb-4 sm:mb-6 leading-relaxed">
+          {project.description}
+        </p>
+
+        <div className="flex flex-wrap gap-2 sm:gap-3 mb-6 sm:mb-8">
+          {project.stack.map((tech) => (
+            <span
+              key={tech}
+              className="text-base sm:text-lg px-3 py-1 sm:px-4 sm:py-2 bg-zinc-800 rounded-full border border-zinc-700 group-hover:border-[#ff4d5e] group-hover:text-[#ff4d5e] transition-colors"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="flex gap-3 sm:gap-4 flex-wrap relative z-20">
+          {project.demo && (
             <a
-              href={project.code}
+              href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#6366f1] text-zinc-950 rounded-full font-medium hover:bg-[#CC2F26] transition-colors text-base sm:text-lg"
+              className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 border border-zinc-700 rounded-lg font-medium hover:bg-zinc-800 transition-colors text-base sm:text-lg"
             >
-              Voir le code
-              <ArrowUpRight size={20} weight="bold" />
+              Voir la démo
             </a>
-          </div>
+          )}
+          <a
+            href={project.code}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 bg-[#ff4d5e] text-zinc-950 rounded-lg font-medium hover:bg-[#e63b4c] transition-colors text-base sm:text-lg"
+          >
+            Voir le code
+          </a>
         </div>
       </motion.div>
     </div>
@@ -175,12 +159,12 @@ export function ProjectsSection() {
   }, []);
 
   return (
-    <section id="projets" ref={sectionRef} className="min-h-[100dvh] overflow-hidden py-16">
-      <div className="mb-12 sm:mb-16 px-4 pt-8">
-        <span className="text-xs text-zinc-600 font-mono tracking-widest">PROJECTS</span>
+    <section id="projets" ref={sectionRef} className="min-h-[100svh] overflow-hidden">
+      <div className="mb-8 sm:mb-12 px-4 pt-12 sm:pt-16">
+        <span className="text-xs text-zinc-600 font-mono">PROJECTS · Roll 03</span>
       </div>
 
-      <div ref={containerRef} className="flex gap-6 sm:gap-8 lg:gap-20 px-4">
+      <div ref={containerRef} className="flex gap-4 sm:gap-6 lg:gap-16 px-4">
         {siteData.projects.map((project, index) => (
           <div key={project.slug} className="project-panel flex-shrink-0">
             <ProjectCard project={project} index={index} />

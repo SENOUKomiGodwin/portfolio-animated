@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MagneticButton } from './magnetic-button';
 import { siteConfig } from '@/lib/site.config';
-import { List, X } from '@phosphor-icons/react';
 
 export function Nav() {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,6 +13,9 @@ export function Nav() {
   const [activeSection, setActiveSection] = useState('');
   const brand = siteConfig.brand;
   const pathname = usePathname();
+
+  const isHomePage = pathname === '/';
+  const isProjectDetailPage = pathname.startsWith('/projets/') && pathname !== '/projets';
 
   const links = [
     { label: 'Accueil', href: '/' },
@@ -23,20 +25,17 @@ export function Nav() {
   ];
 
   const landingLinks = [
-    { label: 'Intro', href: '#intro' },
-    { label: 'Ce que je fais', href: '#faire' },
     { label: 'Projets', href: '#projets' },
-    { label: 'Stack', href: '#stack' },
+    { label: 'Ce que je fais', href: '#faire' },
     { label: 'Contact', href: '#contact' },
   ];
 
-  const isHomePage = pathname === '/';
-  const menuLinks = isHomePage ? landingLinks : links;
+  const menuLinks = isProjectDetailPage ? [] : (isHomePage ? landingLinks : links);
 
   useEffect(() => {
     if (!isHomePage) return;
 
-    const sections = ['intro', 'faire', 'projets', 'stack', 'contact'];
+    const sections = ['projets', 'faire', 'contact'];
 
     const handleScroll = () => {
       const scrollPosition = window.scrollY + window.innerHeight / 2;
@@ -64,40 +63,40 @@ export function Nav() {
 
   const brandMain = brand.split('<')[0];
 
-  // Custom cubic-bezier for premium feel (array format for Framer Motion)
-  const easeOut = [0.16, 1, 0.3, 1] as const;
-  const easeInOut = [0.65, 0, 0.35, 1] as const;
-
   return (
     <>
-      {/* Minimal Navbar - Clean top bar */}
-      <nav className="fixed top-0 left-0 right-0 z-50 px-6 sm:px-8 py-6 flex justify-between items-center bg-zinc-950/80 backdrop-blur-xl border-b border-zinc-800">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-zinc-950/90 backdrop-blur px-4 sm:px-6 lg:px-8 py-6 flex justify-between items-center">
         <Link
           href="/"
-          className="text-base font-medium flex items-center gap-2 text-zinc-100 hover:text-white transition-colors"
+          className="text-2xl uppercase flex items-center [font-family:Anton]"
           onMouseEnter={() => setIsHoveringLogo(true)}
           onMouseLeave={() => setIsHoveringLogo(false)}
         >
           <span>{brandMain}</span>
           <motion.span
-            animate={{ letterSpacing: isHoveringLogo ? '0.1em' : '0em' }}
-            transition={{ duration: 0.3, ease: easeOut as any }}
-            className="text-zinc-500"
+            animate={{ letterSpacing: isHoveringLogo ? '0.2em' : '0em' }}
+            transition={{ duration: 0.3 }}
+            className="text-[#ff4d5e]"
           >
             &lt;/&gt;
           </motion.span>
         </Link>
 
-        {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-8">
+        {/* Desktop Navbar */}
+        <div className="hidden md:flex items-center gap-6 lg:gap-8">
+          {isHomePage && activeSection && (
+            <span className="text-xs text-zinc-600 font-mono uppercase tracking-widest">
+              {activeSection}
+            </span>
+          )}
           {menuLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               className={`text-sm font-medium transition-colors ${
                 isHomePage && link.href === `#${activeSection}`
-                  ? 'text-zinc-100'
-                  : 'text-zinc-500 hover:text-zinc-100'
+                  ? 'text-[#ff4d5e]'
+                  : 'text-zinc-400 hover:text-zinc-100'
               }`}
             >
               {link.label}
@@ -105,54 +104,47 @@ export function Nav() {
           ))}
         </div>
 
-        {/* Hamburger Button */}
+        {/* Mobile Menu Button */}
         <MagneticButton
           onClick={() => setIsOpen(true)}
-          className="md:hidden w-8 h-8 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+          className="md:hidden text-sm uppercase tracking-widest hover:text-zinc-400 transition-colors"
         >
-          <List size={20} weight="light" />
+          Menu
         </MagneticButton>
       </nav>
 
-      {/* Fullscreen Menu Expansion - Staggered Mask Reveal */}
+      {/* Mobile Fullscreen Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: easeOut as any }}
-            className="fixed inset-0 z-[60] bg-zinc-950/95 backdrop-blur-3xl flex items-center justify-center"
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-[60] bg-zinc-950 flex items-center justify-center md:hidden"
           >
-            {/* Close Button */}
             <MagneticButton
               onClick={() => setIsOpen(false)}
-              className="absolute top-8 right-8 w-10 h-10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
+              className="absolute top-6 right-4 text-sm uppercase tracking-widest hover:text-zinc-400 transition-colors"
             >
-              <X size={24} weight="light" />
+              Fermer
             </MagneticButton>
 
-            {/* Staggered Navigation Links */}
-            <div className="flex flex-col gap-6 px-4">
+            <div className="flex flex-col gap-8">
               {menuLinks.map((link, index) => (
                 <motion.div
                   key={link.href}
-                  initial={{ opacity: 0, y: 48 }}
+                  initial={{ opacity: 0, y: 50 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 48 }}
-                  transition={{ 
-                    duration: 0.6, 
-                    delay: index * 0.08,
-                    ease: easeOut as any 
-                  }}
+                  transition={{ delay: index * 0.1 }}
                 >
                   <Link
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className={`text-5xl md:text-7xl font-bold transition-colors ${
+                    className={`text-6xl md:text-8xl font-bold transition-colors ${
                       isHomePage && link.href === `#${activeSection}`
-                        ? 'text-[#6366f1]'
-                        : 'text-zinc-100 hover:text-zinc-400'
+                        ? 'text-[#ff4d5e]'
+                        : 'hover:text-zinc-400'
                     }`}
                   >
                     {link.label}

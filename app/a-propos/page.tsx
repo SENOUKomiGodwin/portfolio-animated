@@ -13,16 +13,16 @@ function SkillLine({ label, skills }: { label: string; skills: string[] }) {
   return (
     <div className="group cursor-pointer transition-transform hover:translate-x-2">
       <div className="flex items-center gap-2 sm:gap-4 mb-3 sm:mb-4">
-        <h3 className="text-base sm:text-lg md:text-xl font-semibold text-zinc-400 group-hover:text-[#00ff41] transition-colors">
+        <h3 className="text-base sm:text-lg md:text-xl font-semibold text-zinc-400 group-hover:text-[#ff4d5e] transition-colors">
           {label}
         </h3>
-        <div className="flex-1 h-px bg-zinc-800 group-hover:bg-[#00ff41] transition-colors" />
+        <div className="flex-1 h-px bg-zinc-800 group-hover:bg-[#ff4d5e] transition-colors" />
       </div>
       <div className="flex flex-wrap gap-1 sm:gap-2 pl-16 sm:pl-20">
         {skills.map((skill) => (
           <span
             key={skill}
-            className="text-xs sm:text-sm px-2 py-1 sm:px-3 sm:py-1 bg-zinc-800 rounded-full border border-zinc-700 group-hover:border-[#00ff41] group-hover:text-[#00ff41] transition-colors"
+            className="text-xs sm:text-sm px-2 py-1 sm:px-3 sm:py-1 bg-zinc-800 rounded-full border border-zinc-700 group-hover:border-[#ff4d5e] group-hover:text-[#ff4d5e] transition-colors"
           >
             {skill}
           </span>
@@ -79,7 +79,7 @@ export default function AboutPage() {
             <div className="flex items-center justify-center order-first lg:order-last mb-8 lg:mb-0">
               <div className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold tracking-tight text-center break-words">
                 <span className="text-zinc-800">Win_ner</span>
-                <span className="text-[#00ff41]">&lt;/&gt;</span>
+                <span className="text-[#ff4d5e]">&lt;/&gt;</span>
               </div>
             </div>
           </div>

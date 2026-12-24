@@ -41,31 +41,31 @@ export function EditorFrame({ label, children }: EditorFrameProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-[#00ff41]"
+              className="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-[#ff4d5e]"
             />
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-[#00ff41]"
+              className="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-[#ff4d5e]"
             />
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-[#00ff41]"
+              className="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-[#ff4d5e]"
             />
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-[#00ff41]"
+              className="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-[#ff4d5e]"
             />
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 10 }}
-              className="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] text-[#00ff41] font-mono whitespace-nowrap"
+              className="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] text-[#ff4d5e] font-mono whitespace-nowrap"
             >
               {label}
             </motion.div>

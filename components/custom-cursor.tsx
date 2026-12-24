@@ -51,7 +51,7 @@ export function CustomCursor() {
           x: position.x - 16,
           y: position.y - 16,
           scale: isHovering ? 1.5 : 1,
-          borderColor: isHovering ? '#00ff41' : '#a1a1aa',
+          borderColor: isHovering ? '#ff4d5e' : '#a1a1aa',
         }}
         transition={{ type: 'spring', stiffness: 500, damping: 28 }}
       />

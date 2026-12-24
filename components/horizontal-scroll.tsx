@@ -82,7 +82,7 @@ export function HorizontalScroll() {
                     href={project.code}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block px-4 py-2 md:px-6 md:py-3 bg-[#00ff41] text-zinc-950 rounded-lg font-medium hover:bg-[#00cc33] transition-colors text-sm md:text-base"
+                    className="inline-block px-4 py-2 md:px-6 md:py-3 bg-[#ff4d5e] text-zinc-950 rounded-lg font-medium hover:bg-[#e63b4c] transition-colors text-sm md:text-base"
                   >
                     Voir le code
                   </a>
