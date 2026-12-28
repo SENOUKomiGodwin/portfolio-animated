@@ -8,7 +8,7 @@ export const siteConfig = {
   email: siteData.email,
   github: siteData.github,
   linkedin: siteData.linkedin,
-  url: 'https://your-domain.com',
+  url: siteData.url,
   locale: 'fr-FR',
 
   accentColor: '#ff4d5e', // Rouge corail

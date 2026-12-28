@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Preloader } from "@/components/preloader";
 import { Marquee } from "@/components/marquee";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -7,6 +9,12 @@ import { PageTransition } from "@/components/page-transition";
 import { ProjectHoverPreview } from "@/components/project-hover-preview";
 import { siteConfig } from "@/lib/site.config";
 import Link from 'next/link';
+
+export const metadata: Metadata = pageMetadata(
+  '/projets',
+  'Projets',
+  "Les projets web et desktop de SENOU Komi Godwin, développeur fullstack à Lomé : Agritogo, EduPaie, Bidè (projet d'équipe) et Immobill.",
+);
 
 function ProjectCard({ project, index }: { project: typeof siteConfig.projects[0]; index: number }) {
   return (

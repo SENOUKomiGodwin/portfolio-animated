@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Preloader } from "@/components/preloader";
 import { Marquee } from "@/components/marquee";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -6,6 +8,12 @@ import { PageTransition } from "@/components/page-transition";
 import { ContactForm } from "@/components/contact-form";
 import { siteData } from "@/content/site-data";
 import { getWhatsAppLink, getMailtoLink, getLinkedInLink } from "@/lib/contact-links";
+
+export const metadata: Metadata = pageMetadata(
+  '/contact',
+  'Contact',
+  "Contacter SENOU Komi Godwin, développeur fullstack à Lomé : formulaire, WhatsApp, e-mail et LinkedIn.",
+);
 
 export default function ContactPage() {
   const whatsappLink = getWhatsAppLink();

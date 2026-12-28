@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Preloader } from "@/components/preloader";
 import { Marquee } from "@/components/marquee";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -8,6 +10,12 @@ import { PageTransition } from "@/components/page-transition";
 import { AnimatedHighlight } from "@/components/animated-highlight";
 import { siteConfig } from "@/lib/site.config";
 import { siteData } from "@/content/site-data";
+
+export const metadata: Metadata = pageMetadata(
+  '/a-propos',
+  'À propos',
+  "Qui est SENOU Komi Godwin (Win_ner) : développeur fullstack à Lomé, Togo. Parcours, compétences et outils.",
+);
 
 function SkillLine({ label, skills }: { label: string; skills: string[] }) {
   return (

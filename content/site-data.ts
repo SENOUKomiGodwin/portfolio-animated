@@ -16,6 +16,7 @@ export interface SiteData {
   fullName: string;
   brand: string;
   role: string;
+  url: string;
   location: string;
   availability: string;
   email: string;
@@ -39,6 +40,7 @@ export const siteData: SiteData = {
   fullName: "SENOU Komi Godwin",
   brand: "Win_ner</>",
   role: "Fullstack Developer",
+  url: "https://portfolio-animated-seven.vercel.app",
   location: "Lomé, Togo",
   availability: "Disponible pour des missions freelance et des opportunités à temps plein.",
   email: "godwinsenou@icloud.com",

@@ -9,15 +9,16 @@ import { Nav } from "@/components/nav";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { siteConfig } from "@/lib/site.config";
 import { siteData } from "@/content/site-data";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: `${siteData.fullName} — ${siteData.brand}`,
-  description: siteData.bio,
-  openGraph: {
-    title: `${siteData.fullName} — ${siteData.brand}`,
-    description: siteData.bio,
-    type: 'website',
-  },
+  metadataBase: new URL(siteData.url),
+  ...pageMetadata('/', HOME_TITLE, HOME_DESCRIPTION),
+  // le canonical se déclare page par page
+  alternates: undefined,
+  applicationName: SITE_NAME,
+  authors: [{ name: siteData.fullName, url: siteData.url }],
+  creator: siteData.fullName,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

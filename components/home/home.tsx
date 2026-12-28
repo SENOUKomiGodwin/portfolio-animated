@@ -31,13 +31,13 @@ export function Home() {
           <div className="hi">
             <div className="hello">Salut, moi c’est</div>
             <h1>Godwin<em>.</em></h1>
-            <div className="role">Développeur fullstack</div>
+            <div className="role">Komi Godwin SENOU · Développeur fullstack</div>
             <p className="t">Je crée des applications web, mobiles et desktop depuis {siteData.location}.</p>
             <a className="btn" href="#projets">Voir mes projets <span className="a">→</span></a>
             <a className="btn o" href="#contact">Me contacter</a>
           </div>
           <div className="photo">
-            <img src="/godwin.webp" alt="Portrait de Godwin, bras croisés" />
+            <img src="/godwin.webp" alt="SENOU Komi Godwin, développeur fullstack à Lomé" />
           </div>
         </div>
       </header>

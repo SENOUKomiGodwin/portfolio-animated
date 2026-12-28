@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Preloader } from "@/components/preloader";
 import { Marquee } from "@/components/marquee";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -13,6 +15,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const project = siteData.projects.find((p) => p.slug === id);
+  if (!project) return {};
+  return pageMetadata(`/projets/${project.slug}`, project.title, project.description);
+}
 
 export default async function ProjectPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
